@@ -230,13 +230,6 @@ void handle_other_event(SDL_Event const & e, widget_context & ctx, navigation_ev
     }
 }
 
-widget_ptr make_shutdown_view(quit_action & result, bool & run)
-{
-    return vbox({ { false, std::make_shared<text_button>("Shutdown", [&run, &result](){ result = quit_action::SHUTDOWN; run = false; }) }
-                , { false, std::make_shared<text_button>("Reboot", [&run, &result](){ result = quit_action::REBOOT; run = false; }) }
-                }, 5, true);
-}
-
 quit_action event_loop(SDL_Renderer * renderer, program_config const & cfg)
 {
     quit_action result = quit_action::NONE;
@@ -329,7 +322,6 @@ quit_action event_loop(SDL_Renderer * renderer, program_config const & cfg)
             std::vector<widget_ptr>{ cv
                                    , add_list_view_controls(renderer, playlist_v, ICONDIR "jump_to_arrow.png", [=, &current_song_pos](){ playlist_v->set_position(current_song_pos); })
                                    , search_v
-                                   , make_shutdown_view(result, run)
                                    });
 
         // side bar button controls
@@ -352,8 +344,17 @@ quit_action event_loop(SDL_Renderer * renderer, program_config const & cfg)
                                                   , [&](){ mpdc.toggle_pause(); }
                                                   );
 
-        auto button_controls = vbox(
-                { { false, make_texture_button(renderer, ICONDIR "apps.png", [&](){ view_box->set_page((view_box->get_page() + 1) % 4);  }) }
+        auto button_controls = vbox({
+            {
+                false,
+                make_texture_button(
+                    renderer,
+                    ICONDIR "apps.png",
+                    [&](){
+                        view_box->set_page((view_box->get_page() + 1) % 3);
+                    }
+                )
+            }
                 , { false, play_button }
                 , { false, random_button }
                 }, 5, true);
