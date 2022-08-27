@@ -14,8 +14,8 @@ widget_ptr add_list_view_controls(SDL_Renderer * r, std::shared_ptr<list_view> l
 {
     return vbox({ { true, lv }
                 , { false, hbox({ { false, make_texture_button(r, left_filename, left_action) }
-                                , { false, make_texture_button(r, ICONDIR "scroll_up.png", [=](){ lv->scroll_up(); }) }
-                                , { false, make_texture_button(r, ICONDIR "scroll_down.png", [=](){ lv->scroll_down(); }) }
+                                , { false, make_texture_button(r, ICONDIR "scroll_up.png", [=](){ lv->scroll_up(4); }) }
+                                , { false, make_texture_button(r, ICONDIR "scroll_down.png", [=](){ lv->scroll_down(6); }) }
                                 }, 5, true) }
                 }, 5, false);
 }

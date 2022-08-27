@@ -320,7 +320,7 @@ quit_action event_loop(SDL_Renderer * renderer, program_config const & cfg)
 
         auto view_box = std::make_shared<notebook>(
             std::vector<widget_ptr>{ cv
-                                   , add_list_view_controls(renderer, playlist_v, ICONDIR "jump_to_arrow.png", [=, &current_song_pos](){ playlist_v->set_position(current_song_pos); })
+                                   , add_list_view_controls(renderer, playlist_v, ICONDIR "jump_to_arrow.png", [=, &current_song_pos](){ playlist_v->set_position(current_song_pos - 4); })
                                    , search_v
                                    });
 
