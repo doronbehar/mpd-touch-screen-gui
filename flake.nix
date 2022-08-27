@@ -17,7 +17,11 @@
       buildInputs = pkgs.mpd-touch-screen-gui.buildInputs ++ [
         #pkgs.wiringpi
       ];
-      configureFlags = pkgs.mpd-touch-screen-gui.configureFlags;
+      # Run configure with:
+      # `eval ./configure $configureFlags`
+      configureFlags = pkgs.mpd-touch-screen-gui.configureFlags ++ [
+        "--prefix=$PWD/prefix"
+      ];
     };
   });
 }
