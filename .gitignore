@@ -17,3 +17,5 @@ debug_log
 depcomp
 install-sh
 missing
+.cache
+prefix
